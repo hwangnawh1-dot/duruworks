@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>duru works — 두루웍스</title>
-  <meta name="description" content="duru works · 영상 · 영화 · 문화기획 · 교육" />
+  <meta name="description" content="duru works · 영화 · 영상 · 문화기획 · 교육 · 영화제 초청·상영이력" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/Pretendard.min.css" />
   <style>
     :root {
       --cream: #F4EADF;
-      --cream-hover: #ECE0D1;
+      --cream-soft: #EDE1D3;
       --ink: #262119;
-      --ink-muted: #756B5E;
+      --ink-muted: #766B5E;
       --terra: #C43E29;
       --green: #2E6245;
-      --line: rgba(38, 33, 25, 0.13);
-      --max-w: 1180px;
+      --ochre: #C77A34;
+      --line: rgba(38, 33, 25, 0.12);
+      --max-w: 1220px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,14 +32,64 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       overflow-x: hidden;
+      position: relative;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* First screen: Logo only */
+    /* Floating duru works organic motifs */
+    .motif-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .motif {
+      position: absolute;
+      opacity: 0.14;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .motif-1 {
+      top: 14vh;
+      right: -50px;
+      width: 240px;
+      color: var(--terra);
+      transform: rotate(-12deg);
+    }
+
+    .motif-2 {
+      top: 56vh;
+      left: -65px;
+      width: 210px;
+      color: var(--green);
+      opacity: 0.11;
+      transform: rotate(18deg);
+    }
+
+    .motif-3 {
+      bottom: 8vh;
+      right: 7vw;
+      width: 150px;
+      color: var(--terra);
+      opacity: 0.12;
+      transform: rotate(9deg);
+    }
+
+    .motif-star {
+      position: absolute;
+      font-weight: 700;
+      color: var(--terra);
+      opacity: 0.28;
+      user-select: none;
+    }
+
+    /* Cover: Logo only */
     .cover {
       min-height: 100svh;
       display: flex;
@@ -46,26 +97,26 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      z-index: 1;
       padding: 40px 24px;
-      border-bottom: 1px solid var(--line);
     }
 
     .cover-logo {
-      width: min(320px, 68vw);
+      width: min(330px, 68vw);
       height: auto;
       display: block;
     }
 
     .cover-down {
       position: absolute;
-      bottom: 36px;
+      bottom: 34px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
       transition: color 0.2s ease, transform 0.2s ease;
@@ -73,92 +124,102 @@
 
     .cover-down:hover {
       color: var(--terra);
-      transform: translateY(3px);
+      transform: translateY(4px);
     }
 
-    /* Archive layout */
+    /* Main Archive */
     .wrap {
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 36px;
+      position: relative;
+      z-index: 1;
     }
 
     .archive-section {
-      padding: 88px 0 110px;
+      padding: 72px 0 120px;
     }
 
     .archive-layout {
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 56px;
+      grid-template-columns: 260px 1fr;
+      gap: 64px;
       align-items: start;
     }
 
-    /* Side dot navigation */
+    /* Left Rail with Motifs & Dot Filters */
     .side-nav {
       position: sticky;
-      top: 48px;
+      top: 44px;
       display: flex;
       flex-direction: column;
       gap: 28px;
     }
 
-    .side-brand {
+    .side-motif-card {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
 
     .side-brand img {
-      height: 30px;
+      height: 32px;
       width: auto;
       display: block;
+    }
+
+    .side-asterisk {
+      font-size: 26px;
+      line-height: 1;
+      color: var(--terra);
+      font-weight: 700;
     }
 
     .dot-filters {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .dot-btn {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 6px 0;
+      padding: 5px 0;
       font-size: 16px;
       font-weight: 500;
       color: var(--ink-muted);
       text-align: left;
-      transition: color 0.16s ease;
+      transition: color 0.18s ease, transform 0.18s ease;
     }
 
     .dot-btn .dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       border: 1.5px solid var(--ink-muted);
       background: transparent;
       flex-shrink: 0;
-      transition: all 0.16s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .dot-btn .count {
       font-size: 12px;
       color: var(--ink-muted);
-      opacity: 0.7;
+      opacity: 0.65;
       margin-left: auto;
       font-variant-numeric: tabular-nums;
     }
 
     .dot-btn:hover {
       color: var(--ink);
+      transform: translateX(3px);
     }
 
-    .dot-btn:hover .dot {
-      border-color: var(--ink);
-    }
+    .dot-btn:hover .dot { border-color: var(--ink); }
 
     .dot-btn.active {
       color: var(--ink);
@@ -168,12 +229,22 @@
     .dot-btn.active .dot {
       background: var(--terra);
       border-color: var(--terra);
-      transform: scale(1.15);
+      transform: scale(1.25);
     }
 
     .dot-btn[data-filter="교육"].active .dot {
       background: var(--green);
       border-color: var(--green);
+    }
+
+    .dot-btn[data-filter="문화기획"].active .dot {
+      background: var(--ochre);
+      border-color: var(--ochre);
+    }
+
+    .dot-btn[data-filter="상영이력"].active .dot {
+      background: var(--ink);
+      border-color: var(--ink);
     }
 
     .side-contact {
@@ -192,105 +263,174 @@
       margin-bottom: 2px;
     }
 
-    .side-contact a:hover {
-      color: var(--terra);
-    }
+    .side-contact a:hover { color: var(--terra); }
 
-    /* List Table */
-    .list-head {
+    /* Freeform Editorial Stream */
+    .stream-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
+      margin-bottom: 12px;
       border-bottom: 1.5px solid var(--ink);
     }
 
-    .list-title {
+    .stream-label {
       font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
     }
 
-    .list-summary {
+    .stream-count {
       font-size: 13px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .career-list {
+    .stream-list {
       display: flex;
       flex-direction: column;
     }
 
-    .career-row {
-      display: grid;
-      grid-template-columns: 96px 88px 1.25fr 1fr;
-      gap: 20px;
-      padding: 19px 10px;
+    .entry {
+      position: relative;
+      padding: 22px 14px;
       border-bottom: 1px solid var(--line);
-      align-items: baseline;
-      transition: background 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
     }
 
-    .career-row:hover {
-      background: var(--cream-hover);
+    .entry:hover {
+      background: var(--cream-soft);
     }
 
-    .career-row.hidden {
+    .entry.is-hiding {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .entry.is-hidden {
       display: none;
     }
 
-    .c-year {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+    .entry.is-entering {
+      animation: riseIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .c-cat {
-      font-size: 13px;
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle organic offset rhythm */
+    .entry:nth-child(4n + 2) { padding-left: 28px; }
+    .entry:nth-child(4n + 4) { padding-left: 20px; }
+
+    .entry-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--ink);
+    }
+
+    .e-year {
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .e-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
+      color: var(--ink);
     }
 
-    .c-cat::before {
+    .e-badge::before {
       content: '';
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--ink-muted);
-      flex-shrink: 0;
+      background: var(--ink);
     }
 
-    .c-cat[data-cat="영상"]::before { background: var(--ink); }
-    .c-cat[data-cat="영화"]::before { background: var(--terra); }
-    .c-cat[data-cat="문화기획"]::before { background: #B86B2B; }
-    .c-cat[data-cat="교육"]::before { background: var(--green); }
+    .e-badge[data-cat="영화"]::before { background: var(--terra); }
+    .e-badge[data-cat="영상"]::before { background: var(--ink); }
+    .e-badge[data-cat="문화기획"]::before { background: var(--ochre); }
+    .e-badge[data-cat="교육"]::before { background: var(--green); }
+    .e-badge[data-cat="상영이력"]::before { background: var(--terra); border: 1.5px solid var(--ink); width: 7px; height: 7px; }
 
-    .c-title {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
+    .e-work-tag {
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .e-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .e-live::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #62C68C;
+    }
+
+    .e-live.terra::before {
+      background: #EE6C56;
+    }
+
+    .entry-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .e-title {
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--ink);
       word-break: keep-all;
     }
 
-    .c-role {
-      font-size: 14px;
+    .e-role {
+      font-size: 14.5px;
       color: var(--ink-muted);
       word-break: keep-all;
     }
 
+    /* Footer */
     footer {
+      position: relative;
+      z-index: 1;
       border-top: 1px solid var(--line);
-      padding: 28px 0 40px;
+      padding: 36px 0 48px;
       font-size: 13px;
       color: var(--ink-muted);
     }
@@ -308,61 +448,64 @@
         grid-template-columns: 1fr;
         gap: 32px;
       }
-      .side-nav {
-        position: static;
-      }
+      .side-nav { position: static; }
       .dot-filters {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 10px 18px;
       }
-      .dot-btn .count {
-        margin-left: 4px;
-      }
-      .side-contact {
-        display: none;
-      }
-      .career-row {
-        grid-template-columns: 88px 80px 1fr;
-        gap: 8px 14px;
-      }
-      .c-role {
-        grid-column: 1 / -1;
-        padding-left: 0;
-        font-size: 13.5px;
-      }
+      .dot-btn .count { margin-left: 5px; }
+      .side-contact { display: none; }
+      .entry:nth-child(4n + 2),
+      .entry:nth-child(4n + 4) { padding-left: 10px; }
     }
 
     @media (max-width: 560px) {
       .wrap { padding: 0 20px; }
-      .archive-section { padding: 56px 0 80px; }
-      .career-row {
-        grid-template-columns: 1fr;
-        gap: 5px;
-        padding: 16px 4px;
-      }
-      .c-year-cat-wrap { display: contents; }
+      .archive-section { padding: 48px 0 80px; }
+      .entry { padding: 18px 6px; }
+      .entry-main { flex-direction: column; gap: 4px; }
+      .motif-1 { width: 160px; right: -40px; }
+      .motif-2 { width: 140px; left: -45px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- duru works organic motifs across the page -->
+  <div class="motif-layer" aria-hidden="true">
+    <svg class="motif motif-1" viewBox="0 0 200 140" fill="currentColor">
+      <path d="M22,74 C10,48 34,20 66,28 C92,35 98,64 128,58 C156,52 178,24 188,52 C198,82 170,118 124,118 C78,118 34,102 22,74 Z"/>
+    </svg>
+    <svg class="motif motif-2" viewBox="0 0 200 150" fill="currentColor">
+      <path d="M35,112 C12,86 24,42 58,28 C94,14 114,48 144,44 C174,40 192,72 176,104 C160,134 62,140 35,112 Z"/>
+    </svg>
+    <svg class="motif motif-3" viewBox="0 0 180 140" fill="currentColor">
+      <path d="M40,98 C18,68 42,18 92,20 C142,22 164,68 146,104 C128,136 62,128 40,98 Z"/>
+    </svg>
+    <span class="motif-star" style="top:22vh; left:10vw; font-size:28px;">✻</span>
+    <span class="motif-star" style="top:72vh; right:12vw; font-size:22px;">✻</span>
+  </div>
+
   <!-- First Page: Logo Only -->
   <section class="cover" aria-label="duru works">
     <img src="assets/logo.png" alt="duru works" class="cover-logo" />
     <a href="#archive" class="cover-down">
-      <span>Works</span>
+      <span>Index</span>
       <span>↓</span>
     </a>
   </section>
 
-  <!-- Archive Section -->
+  <!-- Main Archive -->
   <main id="archive" class="archive-section">
     <div class="wrap archive-layout">
       <aside class="side-nav">
-        <a href="#" class="side-brand">
-          <img src="assets/logo.png" alt="duru works" />
-        </a>
+        <div class="side-motif-card">
+          <a href="#" class="side-brand">
+            <img src="assets/logo.png" alt="duru works" />
+          </a>
+          <span class="side-asterisk">*</span>
+        </div>
 
         <div class="dot-filters" role="tablist" aria-label="분야 필터">
           <button class="dot-btn active" data-filter="all">
@@ -370,15 +513,15 @@
             <span>전체</span>
             <span class="count" id="cnt-all"></span>
           </button>
-          <button class="dot-btn" data-filter="영상">
-            <span class="dot"></span>
-            <span>영상</span>
-            <span class="count" id="cnt-영상"></span>
-          </button>
           <button class="dot-btn" data-filter="영화">
             <span class="dot"></span>
             <span>영화</span>
             <span class="count" id="cnt-영화"></span>
+          </button>
+          <button class="dot-btn" data-filter="영상">
+            <span class="dot"></span>
+            <span>영상</span>
+            <span class="count" id="cnt-영상"></span>
           </button>
           <button class="dot-btn" data-filter="문화기획">
             <span class="dot"></span>
@@ -390,6 +533,11 @@
             <span>교육</span>
             <span class="count" id="cnt-교육"></span>
           </button>
+          <button class="dot-btn" data-filter="상영이력">
+            <span class="dot"></span>
+            <span>영화제 초청·상영이력</span>
+            <span class="count" id="cnt-상영이력"></span>
+          </button>
         </div>
 
         <div class="side-contact">
@@ -400,258 +548,440 @@
       </aside>
 
       <div>
-        <div class="list-head">
-          <span class="list-title" id="activeLabel">Index · 전체</span>
-          <span class="list-summary" id="visibleCount"></span>
+        <div class="stream-head">
+          <span class="stream-label" id="activeLabel">전체 (최신순)</span>
+          <span class="stream-count" id="visibleCount"></span>
         </div>
 
-        <div class="career-list" id="careerList">
+        <div class="stream-list" id="streamList">
           <!-- 2026 -->
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">고흥 굴막포차 광장시장 팝업스토어</span>
-            <span class="c-role">PM, 공간·메뉴·홍보 콘텐츠 기획 및 제작</span>
-          </div>
-          <div class="career-row" data-cat="교육">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="교육">교육</span>
-            <span class="c-title">봉래초등학교 영화·미디어 교육</span>
-            <span class="c-role">교육 커리큘럼 기획 및 강의</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">NC SOFT 신규 게임 《Like or Die》 시네마틱 로고</span>
-            <span class="c-role">단독 기획안 작성 및 입찰 선정</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">현대자동차 NX5 런칭 언베일링 쇼</span>
-            <span class="c-role">기획, AI 영상 제작 및 편집</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">SK하이닉스 ADR 상장 전광판 40면 테이크오버</span>
-            <span class="c-role">기획, AI 키비주얼 및 시안 제작</span>
-          </div>
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+              <span class="e-live terra">진행중</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">고흥 굴막포차 광장시장 팝업스토어</h3>
+              <span class="e-role">PM, 공간·메뉴·홍보 콘텐츠 기획 및 제작</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="교육">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="교육">교육</span>
+              <span class="e-live">진행중</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">봉래초등학교 영화·미디어 교육</h3>
+              <span class="e-role">교육 커리큘럼 기획 및 강의</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">NC SOFT 신규 게임 《Like or Die》 시네마틱 로고</h3>
+              <span class="e-role">단독 기획안 작성 및 입찰 선정</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">현대자동차 NX5 런칭 언베일링 쇼</h3>
+              <span class="e-role">기획, AI 영상 제작 및 편집</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">SK하이닉스 ADR 상장 전광판 40면 테이크오버</h3>
+              <span class="e-role">기획, AI 키비주얼 및 시안 제작</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">작은 방</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제26회 한국퀴어영화제</h3>
+              <span class="e-role">퀴프초이스 올해의 퀴어영화 선정</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2026</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">작은 방</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제26회 한국퀴어영화제</h3>
+              <span class="e-role">초청 상영 및 GV</span>
+            </div>
+          </article>
 
           <!-- 2025 -->
-          <div class="career-row" data-cat="영화">
-            <span class="c-year">2025</span>
-            <span class="c-cat" data-cat="영화">영화</span>
-            <span class="c-title">독립 단편영화 《작은 방》</span>
-            <span class="c-role">각본 및 연출</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2025</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">하현상 《허밍버드》 뮤직비디오</span>
-            <span class="c-role">기획 및 공동연출</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2025</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">SEOUL ADEX KAI XR 가시화체계</span>
-            <span class="c-role">기획, PM 및 편집</span>
-          </div>
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2025</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">Asahi SUMADORI BAR 성수 팝업스토어</span>
-            <span class="c-role">공간 콘텐츠 기획 및 연출</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2025</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">오사카·간사이 엑스포 PASONA NATUREVERSE 키네틱 미디어아트 쇼</span>
-            <span class="c-role">콘텐츠·장치 기획, PM, 편집 및 현장 감리</span>
-          </div>
+          <article class="entry" data-cat="영화">
+            <div class="entry-top">
+              <span class="e-year">2025</span>
+              <span class="e-badge" data-cat="영화">영화</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">독립 단편영화 《작은 방》</h3>
+              <span class="e-role">각본 및 연출</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2025</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">작은 방</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제11회 속초국제음식영화제</h3>
+              <span class="e-role">한국단편경선 진출</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2025</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">하현상 《허밍버드》 뮤직비디오</h3>
+              <span class="e-role">기획 및 공동연출</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2025</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">SEOUL ADEX KAI XR 가시화체계</h3>
+              <span class="e-role">기획, PM 및 편집</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2025</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">Asahi SUMADORI BAR 성수 팝업스토어</h3>
+              <span class="e-role">공간 콘텐츠 기획 및 연출</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2025</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">오사카·간사이 엑스포 PASONA NATUREVERSE 키네틱 미디어아트 쇼</h3>
+              <span class="e-role">콘텐츠·장치 기획, PM, 편집 및 현장 감리</span>
+            </div>
+          </article>
 
           <!-- 2024 -->
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2024</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">VeVe × BLACKPINK NFT 컬렉션 발매 홍보영상</span>
-            <span class="c-role">기획 및 조감독</span>
-          </div>
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2024</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">VeVe × BLACKPINK NFT 컬렉션 발매 홍보영상</h3>
+              <span class="e-role">기획 및 조감독</span>
+            </div>
+          </article>
 
           <!-- 2023 -->
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2023</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">카카오게임즈 《아레스: 라이즈 오브 가디언즈》 시네마틱</span>
-            <span class="c-role">기획, 카피라이팅 및 조감독</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2023</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">현대자동차 The Driving KONA 모바일 시뮬레이션</span>
-            <span class="c-role">—</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2023</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">삼성 강남 플래그십 스토어 The Wall 미디어아트</span>
-            <span class="c-role">기획 및 조감독</span>
-          </div>
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2023</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">카카오게임즈 《아레스: 라이즈 오브 가디언즈》 시네마틱</h3>
+              <span class="e-role">기획, 카피라이팅 및 조감독</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2023</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">현대자동차 The Driving KONA 모바일 시뮬레이션</h3>
+              <span class="e-role">—</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2023</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">삼성 강남 플래그십 스토어 The Wall 미디어아트</h3>
+              <span class="e-role">기획 및 조감독</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2023</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">호러메이트</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">TVING</h3>
+              <span class="e-role">OTT 공개</span>
+            </div>
+          </article>
 
           <!-- 2022 -->
-          <div class="career-row" data-cat="영화">
-            <span class="c-year">2022</span>
-            <span class="c-cat" data-cat="영화">영화</span>
-            <span class="c-title">버추얼 프로덕션 장편영화 《호러메이트》</span>
-            <span class="c-role">연출 및 시나리오 각색</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2022</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">UNIVERSE 《토닥리즘》 시리즈</span>
-            <span class="c-role">기획 및 제작</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2022</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">PLAY M 위클리 앨범 발매 다큐멘터리</span>
-            <span class="c-role">기획 및 제작</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">2022</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">YG TREASURE 웹드라마 《괜찮아, 사랑이야》</span>
-            <span class="c-role">기획 및 제작</span>
-          </div>
+          <article class="entry" data-cat="영화">
+            <div class="entry-top">
+              <span class="e-year">2022</span>
+              <span class="e-badge" data-cat="영화">영화</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">버추얼 프로덕션 장편영화 《호러메이트》</h3>
+              <span class="e-role">연출 및 시나리오 각색</span>
+            </div>
+          </article>
 
-          <!-- 2021 & 2020~2021 -->
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2021</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">사진기록집 《이름없는 갈비탕집의 이름》</span>
-            <span class="c-role">원안 구성 및 집필 참여</span>
-          </div>
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2020–2021</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">텀블벅 펀딩작가 개발 지원사업 《영등포아트살롱》</span>
-            <span class="c-role">지원사업 기획 및 운영, 작가 커뮤니케이션</span>
-          </div>
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2020–2021</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">기획전시 그룹전 《자공공》</span>
-            <span class="c-role">전시 기획 및 운영</span>
-          </div>
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2020–2021</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">네트워크예술제</span>
-            <span class="c-role">행사 기획 및 운영</span>
-          </div>
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2020–2021</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">영등포여의도봄꽃축제</span>
-            <span class="c-role">축제 기획 및 운영</span>
-          </div>
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2022</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">UNIVERSE 《토닥리즘》 시리즈</h3>
+              <span class="e-role">기획 및 제작</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2022</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">PLAY M 위클리 앨범 발매 다큐멘터리</h3>
+              <span class="e-role">기획 및 제작</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2022</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">YG TREASURE 웹드라마 《괜찮아, 사랑이야》</h3>
+              <span class="e-role">기획 및 제작</span>
+            </div>
+          </article>
+
+          <!-- 2021 -->
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2021</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">사진기록집 《이름없는 갈비탕집의 이름》</h3>
+              <span class="e-role">원안 구성 및 집필 참여</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2021</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">겨울의 수박</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">인디그라운드 독립영화 온라인 상영관</h3>
+              <span class="e-role">기획 상영</span>
+            </div>
+          </article>
+
+          <!-- 2020~2021 -->
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2020–2021</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">텀블벅 펀딩작가 개발 지원사업 《영등포아트살롱》</h3>
+              <span class="e-role">지원사업 기획 및 운영, 작가 커뮤니케이션</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2020–2021</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">기획전시 그룹전 《자공공》</h3>
+              <span class="e-role">전시 기획 및 운영</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2020–2021</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">영등포네트워크예술제</h3>
+              <span class="e-role">행사 기획 및 운영</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2020–2021</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">영등포여의도봄꽃축제</h3>
+              <span class="e-role">축제 기획 및 운영</span>
+            </div>
+          </article>
+
+          <!-- 2020 상영이력 -->
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2020</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">겨울의 수박</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제8회 인천독립영화제</h3>
+              <span class="e-role">상영</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2020</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">겨울의 수박</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제15회 시네바캉스 서울</h3>
+              <span class="e-role">초청 상영</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2020</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">겨울의 수박</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제18회 피렌체한국영화제</h3>
+              <span class="e-role">CORTO, CORTI! 부문 상영</span>
+            </div>
+          </article>
 
           <!-- 2019 -->
-          <div class="career-row" data-cat="문화기획">
-            <span class="c-year">2019</span>
-            <span class="c-cat" data-cat="문화기획">문화기획</span>
-            <span class="c-title">서울국제여성영화제 《바리터展》</span>
-            <span class="c-role">전시 참여</span>
-          </div>
-          <div class="career-row" data-cat="영화">
-            <span class="c-year">2019</span>
-            <span class="c-cat" data-cat="영화">영화</span>
-            <span class="c-title">독립 단편영화 《겨울의 수박》</span>
-            <span class="c-role">각본 및 연출</span>
-          </div>
+          <article class="entry" data-cat="문화기획">
+            <div class="entry-top">
+              <span class="e-year">2019</span>
+              <span class="e-badge" data-cat="문화기획">문화기획</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">서울국제여성영화제 《바리터展》</h3>
+              <span class="e-role">전시 참여</span>
+            </div>
+          </article>
 
-          <!-- 연도 미확인 -->
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">—</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">제네시스 Concept Car 시네마틱</span>
-            <span class="c-role">기획 및 조감독</span>
-          </div>
-          <div class="career-row" data-cat="영상">
-            <span class="c-year">—</span>
-            <span class="c-cat" data-cat="영상">영상</span>
-            <span class="c-title">NC SOFT 리니지 《전장의 구원자》 시네마틱</span>
-            <span class="c-role">—</span>
-          </div>
-        </div>
+          <article class="entry" data-cat="영화">
+            <div class="entry-top">
+              <span class="e-year">2019</span>
+              <span class="e-badge" data-cat="영화">영화</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">독립 단편영화 《겨울의 수박》</h3>
+              <span class="e-role">각본 및 연출</span>
+            </div>
+          </article>
 
-        <!-- Screenings & Festivals -->
-        <div class="list-head" style="margin-top: 72px;">
-          <span class="list-title">Screenings &amp; Festivals · 영화제 초청 및 상영 이력</span>
-          <span class="list-summary">10 Records</span>
-        </div>
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2019</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">겨울의 수박</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제13회 대단한 단편영화제</h3>
+              <span class="e-role">단편경쟁 진출</span>
+            </div>
+          </article>
 
-        <div class="career-list">
-          <div class="career-row">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="영화">작은 방</span>
-            <span class="c-title">제26회 한국퀴어영화제</span>
-            <span class="c-role">퀴프초이스 올해의 퀴어영화 선정</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2026</span>
-            <span class="c-cat" data-cat="영화">작은 방</span>
-            <span class="c-title">제26회 한국퀴어영화제</span>
-            <span class="c-role">초청 상영 및 GV</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2025</span>
-            <span class="c-cat" data-cat="영화">작은 방</span>
-            <span class="c-title">제11회 속초국제음식영화제</span>
-            <span class="c-role">한국단편경선 진출</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2023</span>
-            <span class="c-cat" data-cat="영화">호러메이트</span>
-            <span class="c-title">TVING</span>
-            <span class="c-role">OTT 공개</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2021</span>
-            <span class="c-cat" data-cat="영화">겨울의 수박</span>
-            <span class="c-title">인디그라운드 독립영화 온라인 상영관</span>
-            <span class="c-role">기획 상영</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2020</span>
-            <span class="c-cat" data-cat="영화">겨울의 수박</span>
-            <span class="c-title">제8회 인천독립영화제</span>
-            <span class="c-role">상영</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2020</span>
-            <span class="c-cat" data-cat="영화">겨울의 수박</span>
-            <span class="c-title">제15회 시네바캉스 서울</span>
-            <span class="c-role">초청 상영</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2020</span>
-            <span class="c-cat" data-cat="영화">겨울의 수박</span>
-            <span class="c-title">제18회 피렌체한국영화제</span>
-            <span class="c-role">CORTO, CORTI! 부문 상영</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2019</span>
-            <span class="c-cat" data-cat="영화">겨울의 수박</span>
-            <span class="c-title">제13회 대단한 단편영화제</span>
-            <span class="c-role">단편경쟁 진출</span>
-          </div>
-          <div class="career-row">
-            <span class="c-year">2019</span>
-            <span class="c-cat" data-cat="영화">겨울의 수박</span>
-            <span class="c-title">제20회 전주국제영화제</span>
-            <span class="c-role">한국단편경쟁 진출</span>
-          </div>
+          <article class="entry" data-cat="상영이력">
+            <div class="entry-top">
+              <span class="e-year">2019</span>
+              <span class="e-badge" data-cat="상영이력">영화제 초청·상영이력</span>
+              <span class="e-work-tag">겨울의 수박</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제20회 전주국제영화제</h3>
+              <span class="e-role">한국단편경쟁 진출</span>
+            </div>
+          </article>
+
+          <!-- 미확인 -->
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">—</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제네시스 Concept Car 시네마틱</h3>
+              <span class="e-role">기획 및 조감독</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">—</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">NC SOFT 리니지 《전장의 구원자》 시네마틱</h3>
+              <span class="e-role">—</span>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -659,47 +989,73 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 duru works. 황유정 · Creative Director</span>
+      <span>© 2026 duru works ✻ 황유정 · Creative Director</span>
       <span>hwangnawh1@gmail.com · +82 10 6629 9592</span>
     </div>
   </footer>
 
   <script>
     const buttons = document.querySelectorAll('.dot-btn');
-    const rows = document.querySelectorAll('#careerList .career-row');
+    const entries = Array.from(document.querySelectorAll('#streamList .entry'));
     const activeLabel = document.getElementById('activeLabel');
     const visibleCount = document.getElementById('visibleCount');
 
-    // Count badges
-    const counts = { all: rows.length, 영상: 0, 영화: 0, 문화기획: 0, 교육: 0 };
-    rows.forEach(r => {
-      const cat = r.dataset.cat;
-      if (counts[cat] !== undefined) counts[cat]++;
+    const labelMap = {
+      all: '전체 (최신순)',
+      영화: '영화',
+      영상: '영상',
+      문화기획: '문화기획',
+      교육: '교육',
+      상영이력: '영화제 초청·상영이력'
+    };
+
+    const counts = { all: entries.length, 영화: 0, 영상: 0, 문화기획: 0, 교육: 0, 상영이력: 0 };
+    entries.forEach(el => {
+      const c = el.dataset.cat;
+      if (counts[c] !== undefined) counts[c]++;
     });
     Object.keys(counts).forEach(k => {
-      const el = document.getElementById('cnt-' + k);
-      if (el) el.textContent = counts[k];
+      const cntEl = document.getElementById('cnt-' + k);
+      if (cntEl) cntEl.textContent = counts[k];
     });
-    visibleCount.textContent = `${rows.length} Projects`;
+    visibleCount.textContent = `${entries.length} Records`;
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.dataset.filter;
-        let shown = 0;
-        rows.forEach(row => {
-          if (target === 'all' || row.dataset.cat === target) {
-            row.classList.remove('hidden');
-            shown++;
+
+        let idx = 0;
+        entries.forEach(el => {
+          el.classList.remove('is-entering');
+          const match = target === 'all' || el.dataset.cat === target;
+          if (match) {
+            el.classList.remove('is-hidden', 'is-hiding');
+            el.style.animationDelay = `${Math.min(idx * 22, 240)}ms`;
+            void el.offsetWidth;
+            el.classList.add('is-entering');
+            idx++;
           } else {
-            row.classList.add('hidden');
+            el.classList.add('is-hidden');
           }
         });
-        activeLabel.textContent = target === 'all' ? 'Index · 전체 (최신순)' : `Index · ${target}`;
-        visibleCount.textContent = `${shown} Projects`;
+
+        activeLabel.textContent = labelMap[target] || target;
+        visibleCount.textContent = `${idx} Records`;
       });
     });
+
+    // Subtle parallax for organic motifs
+    const m1 = document.querySelector('.motif-1');
+    const m2 = document.querySelector('.motif-2');
+    const m3 = document.querySelector('.motif-3');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (m1) m1.style.transform = `translateY(${y * 0.06}px) rotate(${-12 + y * 0.01}deg)`;
+      if (m2) m2.style.transform = `translateY(${-y * 0.05}px) rotate(${18 - y * 0.008}deg)`;
+      if (m3) m3.style.transform = `translateY(${y * 0.04}px) rotate(${9 + y * 0.01}deg)`;
+    }, { passive: true });
   </script>
 </body>
 </html>
