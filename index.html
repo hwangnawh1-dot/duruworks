@@ -4,19 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>duru works — 두루웍스</title>
-  <meta name="description" content="duru works · 영화 · 영상 · 문화예술기획 · 교육 · 상영·전시·선정 이력" />
+  <meta name="description" content="duru works · 영화 · 영상 · 문화예술기획 · 교육 · 상영·전시·선정이력" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/Pretendard.min.css" />
   <style>
     :root {
       --cream: #F4EADF;
-      --cream-soft: #EDE1D3;
       --ink: #262119;
       --ink-muted: #766B5E;
       --terra: #C43E29;
       --green: #2E6245;
       --ochre: #C77A34;
       --line: rgba(38, 33, 25, 0.12);
-      --max-w: 1220px;
+      --max-w: 1320px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +31,7 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
       overflow-x: hidden;
       position: relative;
     }
@@ -51,45 +50,23 @@
 
     .motif {
       position: absolute;
-      opacity: 0.14;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.15;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .motif-1 {
-      top: 14vh;
-      right: -50px;
-      width: 240px;
-      color: var(--terra);
-      transform: rotate(-12deg);
-    }
-
-    .motif-2 {
-      top: 56vh;
-      left: -65px;
-      width: 210px;
-      color: var(--green);
-      opacity: 0.11;
-      transform: rotate(18deg);
-    }
-
-    .motif-3 {
-      bottom: 8vh;
-      right: 7vw;
-      width: 150px;
-      color: var(--terra);
-      opacity: 0.12;
-      transform: rotate(9deg);
-    }
+    .motif-1 { top: 10vh; right: -40px; width: 280px; color: var(--terra); }
+    .motif-2 { top: 52vh; left: -60px; width: 240px; color: var(--green); opacity: 0.12; }
+    .motif-3 { bottom: 6vh; right: 10vw; width: 170px; color: var(--terra); opacity: 0.13; }
 
     .motif-star {
       position: absolute;
       font-weight: 700;
       color: var(--terra);
-      opacity: 0.28;
+      opacity: 0.34;
       user-select: none;
     }
 
-    /* Cover: Logo only */
+    /* First Page: Logo Only */
     .cover {
       min-height: 100svh;
       display: flex;
@@ -122,12 +99,9 @@
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .cover-down:hover {
-      color: var(--terra);
-      transform: translateY(4px);
-    }
+    .cover-down:hover { color: var(--terra); transform: translateY(4px); }
 
-    /* Main Archive */
+    /* Layout */
     .wrap {
       width: 100%;
       max-width: var(--max-w);
@@ -138,20 +112,20 @@
     }
 
     .archive-section {
-      padding: 72px 0 120px;
+      padding: 64px 0 140px;
     }
 
     .archive-layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 64px;
+      grid-template-columns: 240px 1fr;
+      gap: 56px;
       align-items: start;
     }
 
-    /* Left Rail with Motifs & Dot Filters */
+    /* Left Rail */
     .side-nav {
       position: sticky;
-      top: 44px;
+      top: 40px;
       display: flex;
       flex-direction: column;
       gap: 28px;
@@ -161,8 +135,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
     }
 
     .side-brand img {
@@ -172,7 +144,7 @@
     }
 
     .side-asterisk {
-      font-size: 26px;
+      font-size: 28px;
       line-height: 1;
       color: var(--terra);
       font-weight: 700;
@@ -181,14 +153,14 @@
     .dot-filters {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .dot-btn {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 5px 0;
+      padding: 4px 0;
       font-size: 16px;
       font-weight: 500;
       color: var(--ink-muted);
@@ -209,46 +181,22 @@
     .dot-btn .count {
       font-size: 12px;
       color: var(--ink-muted);
-      opacity: 0.65;
+      opacity: 0.6;
       margin-left: auto;
       font-variant-numeric: tabular-nums;
     }
 
-    .dot-btn:hover {
-      color: var(--ink);
-      transform: translateX(3px);
-    }
-
+    .dot-btn:hover { color: var(--ink); transform: translateX(4px); }
     .dot-btn:hover .dot { border-color: var(--ink); }
+    .dot-btn.active { color: var(--ink); font-weight: 700; }
 
-    .dot-btn.active {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .dot-btn.active .dot {
-      background: var(--terra);
-      border-color: var(--terra);
-      transform: scale(1.25);
-    }
-
-    .dot-btn[data-filter="교육"].active .dot {
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .dot-btn[data-filter="문화예술기획"].active .dot {
-      background: var(--ochre);
-      border-color: var(--ochre);
-    }
-
-    .dot-btn[data-filter="상영이력"].active .dot {
-      background: var(--ink);
-      border-color: var(--ink);
-    }
+    .dot-btn.active .dot { background: var(--terra); border-color: var(--terra); transform: scale(1.25); }
+    .dot-btn[data-filter="교육"].active .dot { background: var(--green); border-color: var(--green); }
+    .dot-btn[data-filter="문화예술기획"].active .dot { background: var(--ochre); border-color: var(--ochre); }
+    .dot-btn[data-filter="상영이력"].active .dot { background: var(--ink); border-color: var(--ink); }
 
     .side-contact {
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
       font-size: 13px;
       color: var(--ink-muted);
@@ -257,90 +205,71 @@
       gap: 4px;
     }
 
-    .side-contact strong {
-      color: var(--ink);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
+    .side-contact strong { color: var(--ink); font-weight: 600; margin-bottom: 2px; }
     .side-contact a:hover { color: var(--terra); }
 
-    /* Freeform Editorial Stream */
-    .stream-head {
+    /* Freeform Typographic Canvas (NO table lines!) */
+    .canvas-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 12px;
-      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 42px;
     }
 
     .stream-label {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--ink);
     }
 
     .stream-count {
       font-size: 13px;
+      font-weight: 600;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .stream-list {
+    .typo-cloud {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 34px 36px;
+      position: relative;
     }
 
     .entry {
-      position: relative;
-      padding: 22px 14px;
-      border-bottom: 1px solid var(--line);
+      flex: 0 1 auto;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+      gap: 6px;
+      padding: 6px 2px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      will-change: transform, opacity;
     }
 
-    .entry:hover {
-      background: var(--cream-soft);
-    }
+    /* Freeform typographic rhythm & organic offsets */
+    .entry:nth-child(5n + 1) { flex-basis: 54%; max-width: 560px; }
+    .entry:nth-child(5n + 2) { flex-basis: 38%; margin-top: 16px; }
+    .entry:nth-child(5n + 3) { flex-basis: 42%; margin-left: 4%; }
+    .entry:nth-child(5n + 4) { flex-basis: 46%; }
+    .entry:nth-child(5n + 5) { flex-basis: 64%; margin-left: 10%; }
 
-    .entry.is-hiding {
-      opacity: 0;
-      transform: translateY(10px);
+    .entry:hover .e-title {
+      color: var(--terra);
     }
 
     .entry.is-hidden {
       display: none;
     }
 
-    .entry.is-entering {
-      animation: riseIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes riseIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Subtle organic offset rhythm */
-    .entry:nth-child(4n + 2) { padding-left: 28px; }
-    .entry:nth-child(4n + 4) { padding-left: 20px; }
-
     .entry-top {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -352,7 +281,7 @@
     .e-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       color: var(--ink);
     }
 
@@ -371,10 +300,10 @@
     .e-badge[data-cat="상영이력"]::before { background: var(--terra); border: 1.5px solid var(--ink); width: 7px; height: 7px; }
 
     .e-work-tag {
-      padding: 2px 9px;
+      padding: 1px 8px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
       font-weight: 500;
     }
@@ -383,9 +312,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       background: var(--ink);
       color: var(--cream);
@@ -393,43 +322,45 @@
 
     .e-live::before {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #62C68C;
     }
 
-    .e-live.terra::before {
-      background: #EE6C56;
-    }
+    .e-live.terra::before { background: #EE6C56; }
 
     .entry-main {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .e-title {
-      font-size: clamp(18px, 2vw, 22px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
       color: var(--ink);
       word-break: keep-all;
+      transition: color 0.18s ease;
+    }
+
+    .entry:nth-child(5n + 2) .e-title,
+    .entry:nth-child(5n + 4) .e-title {
+      font-size: clamp(17px, 1.8vw, 22px);
+      font-weight: 700;
     }
 
     .e-role {
-      font-size: 14.5px;
+      font-size: 13.5px;
       color: var(--ink-muted);
       word-break: keep-all;
     }
 
-    /* Footer */
     footer {
       position: relative;
       z-index: 1;
-      border-top: 1px solid var(--line);
       padding: 36px 0 48px;
       font-size: 13px;
       color: var(--ink-muted);
@@ -443,28 +374,20 @@
       gap: 12px;
     }
 
-    @media (max-width: 900px) {
-      .archive-layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
+    @media (max-width: 960px) {
+      .archive-layout { grid-template-columns: 1fr; gap: 36px; }
       .side-nav { position: static; }
-      .dot-filters {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-      }
+      .dot-filters { flex-direction: row; flex-wrap: wrap; gap: 10px 18px; }
       .dot-btn .count { margin-left: 5px; }
       .side-contact { display: none; }
-      .entry:nth-child(4n + 2),
-      .entry:nth-child(4n + 4) { padding-left: 10px; }
+      .entry:nth-child(n) { flex-basis: 46%; margin-left: 0; margin-top: 0; max-width: 100%; }
+      .entry:nth-child(3n + 1) { flex-basis: 100%; }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 580px) {
       .wrap { padding: 0 20px; }
-      .archive-section { padding: 48px 0 80px; }
-      .entry { padding: 18px 6px; }
-      .entry-main { flex-direction: column; gap: 4px; }
+      .typo-cloud { gap: 26px 16px; }
+      .entry:nth-child(n) { flex-basis: 100%; }
       .motif-1 { width: 160px; right: -40px; }
       .motif-2 { width: 140px; left: -45px; }
     }
@@ -472,7 +395,6 @@
 </head>
 <body>
 
-  <!-- duru works organic motifs across the page -->
   <div class="motif-layer" aria-hidden="true">
     <svg class="motif motif-1" viewBox="0 0 200 140" fill="currentColor">
       <path d="M22,74 C10,48 34,20 66,28 C92,35 98,64 128,58 C156,52 178,24 188,52 C198,82 170,118 124,118 C78,118 34,102 22,74 Z"/>
@@ -483,8 +405,9 @@
     <svg class="motif motif-3" viewBox="0 0 180 140" fill="currentColor">
       <path d="M40,98 C18,68 42,18 92,20 C142,22 164,68 146,104 C128,136 62,128 40,98 Z"/>
     </svg>
-    <span class="motif-star" style="top:22vh; left:10vw; font-size:28px;">✻</span>
-    <span class="motif-star" style="top:72vh; right:12vw; font-size:22px;">✻</span>
+    <span class="motif-star" style="top:18vh; left:11vw; font-size:30px;">✻</span>
+    <span class="motif-star" style="top:46vh; right:8vw; font-size:24px;">✻</span>
+    <span class="motif-star" style="top:76vh; left:36vw; font-size:20px;">✻</span>
   </div>
 
   <!-- First Page: Logo Only -->
@@ -496,7 +419,7 @@
     </a>
   </section>
 
-  <!-- Main Archive -->
+  <!-- Main Freeform Typo Archive -->
   <main id="archive" class="archive-section">
     <div class="wrap archive-layout">
       <aside class="side-nav">
@@ -535,7 +458,7 @@
           </button>
           <button class="dot-btn" data-filter="상영이력">
             <span class="dot"></span>
-            <span>상영·전시·선정 이력</span>
+            <span>상영·전시·선정이력</span>
             <span class="count" id="cnt-상영이력"></span>
           </button>
         </div>
@@ -548,12 +471,12 @@
       </aside>
 
       <div>
-        <div class="stream-head">
+        <div class="canvas-head">
           <span class="stream-label" id="activeLabel">전체 (최신순)</span>
           <span class="stream-count" id="visibleCount"></span>
         </div>
 
-        <div class="stream-list" id="streamList">
+        <div class="typo-cloud" id="streamList">
           <!-- 2026 -->
           <article class="entry" data-cat="문화예술기획">
             <div class="entry-top">
@@ -604,7 +527,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2026</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">작은 방</span>
             </div>
             <div class="entry-main">
@@ -615,7 +538,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2026</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">작은 방</span>
             </div>
             <div class="entry-main">
@@ -626,7 +549,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2026</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">작은 방</span>
             </div>
             <div class="entry-main">
@@ -637,7 +560,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2026</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">작은 방</span>
             </div>
             <div class="entry-main">
@@ -661,7 +584,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2025</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">작은 방</span>
             </div>
             <div class="entry-main">
@@ -763,7 +686,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2023</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">호러메이트</span>
             </div>
             <div class="entry-main">
@@ -787,7 +710,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2022</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">호러메이트</span>
             </div>
             <div class="entry-main">
@@ -844,7 +767,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2021</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -903,7 +826,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2020</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -914,7 +837,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2020</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -925,7 +848,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2020</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -936,7 +859,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2020</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -971,7 +894,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2019</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -982,7 +905,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2019</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -993,7 +916,7 @@
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2019</span>
-              <span class="e-badge" data-cat="상영이력">상영·전시·선정 이력</span>
+              <span class="e-badge" data-cat="상영이력">상영·전시·선정이력</span>
               <span class="e-work-tag">겨울의 수박</span>
             </div>
             <div class="entry-main">
@@ -1048,7 +971,7 @@
       영상: '영상',
       문화예술기획: '문화예술기획',
       교육: '교육',
-      상영이력: '상영·전시·선정 이력'
+      상영이력: '상영·전시·선정이력'
     };
 
     const counts = { all: entries.length, 영화: 0, 영상: 0, 문화예술기획: 0, 교육: 0, 상영이력: 0 };
@@ -1062,33 +985,68 @@
     });
     visibleCount.textContent = `${entries.length} Records`;
 
+    // FLIP layout re-arrangement animation
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.dataset.filter;
 
-        let idx = 0;
+        // First: record current positions of visible items
+        const firstRects = new Map();
         entries.forEach(el => {
-          el.classList.remove('is-entering');
+          if (!el.classList.contains('is-hidden')) {
+            firstRects.set(el, el.getBoundingClientRect());
+          }
+        });
+
+        let shown = 0;
+        const newlyShown = [];
+        entries.forEach(el => {
           const match = target === 'all' || el.dataset.cat === target;
           if (match) {
-            el.classList.remove('is-hidden', 'is-hiding');
-            el.style.animationDelay = `${Math.min(idx * 22, 240)}ms`;
-            void el.offsetWidth;
-            el.classList.add('is-entering');
-            idx++;
+            const wasHidden = el.classList.contains('is-hidden');
+            el.classList.remove('is-hidden');
+            if (wasHidden) newlyShown.push(el);
+            shown++;
           } else {
             el.classList.add('is-hidden');
           }
         });
 
+        // Last & Invert & Play
+        entries.forEach(el => {
+          if (el.classList.contains('is-hidden')) return;
+          if (newlyShown.includes(el)) {
+            el.style.transition = 'none';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(14px)';
+            requestAnimationFrame(() => {
+              el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+              el.style.opacity = '1';
+              el.style.transform = 'none';
+            });
+          } else if (firstRects.has(el)) {
+            const first = firstRects.get(el);
+            const last = el.getBoundingClientRect();
+            const dx = first.left - last.left;
+            const dy = first.top - last.top;
+            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+              el.style.transition = 'none';
+              el.style.transform = `translate(${dx}px, ${dy}px)`;
+              requestAnimationFrame(() => {
+                el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+                el.style.transform = 'none';
+              });
+            }
+          }
+        });
+
         activeLabel.textContent = labelMap[target] || target;
-        visibleCount.textContent = `${idx} Records`;
+        visibleCount.textContent = `${shown} Records`;
       });
     });
 
-    // Subtle parallax for organic motifs
     const m1 = document.querySelector('.motif-1');
     const m2 = document.querySelector('.motif-2');
     const m3 = document.querySelector('.motif-3');
