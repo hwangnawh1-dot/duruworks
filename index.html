@@ -207,28 +207,9 @@
       min-height: 0;
     }
 
-    /* Subtle freeform typographic rhythm & Red/Black accent blocks */
-    .entry:nth-child(7n + 4) {
-      background: var(--terra);
-      color: var(--cream);
-      border-top-color: rgba(244, 234, 223, 0.3);
-    }
-    .entry:nth-child(7n + 4) .e-year,
-    .entry:nth-child(7n + 4) .e-role,
-    .entry:nth-child(7n + 4) .e-badge { color: var(--cream); }
-    .entry:nth-child(7n + 4) .e-work-tag { border-color: rgba(244,234,223,0.45); color: var(--cream); }
-    .entry:nth-child(7n + 4) .e-title { color: var(--cream); }
-
-    .entry:nth-child(11n + 2) {
-      background: var(--ink);
-      color: var(--cream);
-      border-top-color: rgba(244, 234, 223, 0.25);
-    }
-    .entry:nth-child(11n + 2) .e-year,
-    .entry:nth-child(11n + 2) .e-role,
-    .entry:nth-child(11n + 2) .e-badge { color: var(--cream); }
-    .entry:nth-child(11n + 2) .e-work-tag { border-color: rgba(244,234,223,0.45); color: var(--cream); }
-    .entry:nth-child(11n + 2) .e-title { color: var(--cream); }
+    /* Light editorial rhythm without heavy boxes */
+    .entry:nth-child(5n + 4) { padding-left: 12px; }
+    .entry:hover .e-title { color: var(--terra); }
 
     .entry.is-hidden { display: none; }
 
@@ -297,10 +278,10 @@
     }
 
     .e-title {
-      font-size: clamp(10px, 1.42vh, 16px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
       color: var(--ink);
       word-break: keep-all;
       display: -webkit-box;
@@ -310,7 +291,7 @@
     }
 
     .e-role {
-      font-size: clamp(9px, 1.08vh, 12px);
+      font-size: clamp(9.5px, 1.1vh, 12px);
       color: var(--ink-muted);
       line-height: 1.25;
       word-break: keep-all;
@@ -604,6 +585,28 @@
             </div>
           </article>
 
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2023</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">제네시스 Concept Car 시네마틱</h3>
+              <span class="e-role">기획 및 조감독</span>
+            </div>
+          </article>
+
+          <article class="entry" data-cat="영상">
+            <div class="entry-top">
+              <span class="e-year">2023</span>
+              <span class="e-badge" data-cat="영상">영상</span>
+            </div>
+            <div class="entry-main">
+              <h3 class="e-title">NC SOFT 리니지 《전장의 구원자》 시네마틱</h3>
+              <span class="e-role">기획 및 조감독</span>
+            </div>
+          </article>
+
           <article class="entry" data-cat="상영이력">
             <div class="entry-top">
               <span class="e-year">2023</span>
@@ -846,28 +849,6 @@
             </div>
           </article>
 
-          <!-- 미확인 -->
-          <article class="entry" data-cat="영상">
-            <div class="entry-top">
-              <span class="e-year">—</span>
-              <span class="e-badge" data-cat="영상">영상</span>
-            </div>
-            <div class="entry-main">
-              <h3 class="e-title">제네시스 Concept Car 시네마틱</h3>
-              <span class="e-role">기획 및 조감독</span>
-            </div>
-          </article>
-
-          <article class="entry" data-cat="영상">
-            <div class="entry-top">
-              <span class="e-year">—</span>
-              <span class="e-badge" data-cat="영상">영상</span>
-            </div>
-            <div class="entry-main">
-              <h3 class="e-title">NC SOFT 리니지 《전장의 구원자》 시네마틱</h3>
-              <span class="e-role">기획 및 조감독</span>
-            </div>
-          </article>
         </div>
 
     <footer class="bottom-strip">
