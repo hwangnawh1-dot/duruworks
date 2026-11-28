@@ -12,7 +12,7 @@
       --ink: #262119;
       --ink-muted: #766B5E;
       --terra: #C43E29;
-      --line: rgba(38, 33, 25, 0.13);
+      --line: rgba(38, 33, 25, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,14 +28,41 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      line-height: 1.35;
+      line-height: 1.4;
       overflow-x: hidden;
+      position: relative;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* First Page: Logo Only */
+    /* Floating organic duru works motifs (Red & Black only) */
+    .motif-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .motif {
+      position: absolute;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .motif-1 { top: 14vh; right: -40px; width: 260px; color: var(--terra); opacity: 0.12; }
+    .motif-2 { top: 54vh; left: -55px; width: 220px; color: var(--ink); opacity: 0.06; }
+    .motif-3 { bottom: 8vh; right: 12vw; width: 160px; color: var(--terra); opacity: 0.10; }
+
+    .motif-star {
+      position: absolute;
+      font-weight: 700;
+      color: var(--terra);
+      opacity: 0.28;
+      user-select: none;
+    }
+
+    /* Cover: Logo Only */
     .cover {
       height: 100svh;
       display: flex;
@@ -43,13 +70,14 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      z-index: 1;
       padding: 32px 24px;
     }
 
     .cover-dot {
       position: absolute;
-      top: 26%;
-      left: 36%;
+      top: 25%;
+      left: 35%;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -57,61 +85,55 @@
     }
 
     .cover-logo {
-      width: min(310px, 62vw);
+      width: min(320px, 64vw);
       height: auto;
       display: block;
     }
 
     .cover-down {
       position: absolute;
-      bottom: 28px;
+      bottom: 30px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
     .cover-down:hover { color: var(--terra); }
 
-    /* One-Screen Archive View */
-    .archive-page {
-      height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      padding: 1.5vh 2.2vw 1.1vh;
-      max-width: 1680px;
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
+    /* Sticky Top Nav (Readable Horizontal Tabs, Red & Black only) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 234, 223, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 40px;
     }
 
-    /* Top Readable Horizontal Bar (Red & Black only) */
-    .top-nav {
+    .top-nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.4vw;
-      padding-bottom: 1.1vh;
-      border-bottom: 1.5px solid var(--ink);
-      flex-wrap: nowrap;
-      position: relative;
-      z-index: 2;
-      flex-shrink: 0;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .nav-left img {
-      height: clamp(15px, 2.4vh, 27px);
+      height: 28px;
       width: auto;
       display: block;
     }
@@ -127,17 +149,16 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 0.45vh 10px;
+      gap: 6px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: clamp(9.5px, 1.2vh, 13px);
-      white-space: nowrap;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       border: 1px solid var(--line);
@@ -145,14 +166,12 @@
     }
 
     .tab-btn .cnt {
-      font-size: clamp(8.5px, 1.02vh, 11.5px);
-      opacity: 0.65;
+      font-size: 11px;
+      opacity: 0.6;
       font-variant-numeric: tabular-nums;
     }
 
-    .tab-btn:hover {
-      border-color: var(--ink);
-    }
+    .tab-btn:hover { border-color: var(--ink); }
 
     .tab-btn.active {
       background: var(--ink);
@@ -167,57 +186,69 @@
       color: var(--cream);
     }
 
-    /* Background Red & Black Motifs */
-    .motif-bg {
-      position: absolute;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Compact Freeform Typographic Grid (All 41 fit cleanly on one screen!) */
-    .typo-cloud {
+    /* Freeform Chronological Scroll Canvas (NO boxes, NO table lines, organic asymmetry) */
+    .archive-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 56px 40px 140px;
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: 1.06fr 0.94fr 1.12fr 0.98fr 1.1fr;
-      grid-template-rows: repeat(var(--rows, 9), minmax(0, 1fr));
-      gap: 0.85vh 1.1vw;
-      padding: 1.1vh 0 0.7vh;
-      flex: 1;
-      min-height: 0;
     }
 
-    /* A filtered selection sits as a compact, centered index block */
-    .typo-cloud.is-filtered {
-      grid-template-rows: none;
-      grid-auto-rows: auto;
-      align-content: center;
-      row-gap: 2.4vh;
+    .stream-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+
+    .active-heading {
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .active-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .typo-stream {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 54px 42px;
+      position: relative;
     }
 
     .entry {
-      min-width: 0;
-      min-height: 0;
+      flex: 0 1 auto;
+      width: 34%;
+      min-width: 250px;
       display: flex;
       flex-direction: column;
-      gap: 0.25vh;
-      padding: 0.55vh 9px 0.5vh;
-      border-top: 1px solid var(--line);
-      overflow: hidden;
+      gap: 6px;
       will-change: transform, opacity;
-      transition: color 0.15s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .entry-main {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15vh;
-      min-height: 0;
-    }
+    /* Truly freeform asymmetric positions & typographic scale contrast */
+    .entry:nth-child(9n + 1) { width: 46%; margin-left: 0%; }
+    .entry:nth-child(9n + 2) { width: 32%; margin-left: 8%; margin-top: 34px; }
+    .entry:nth-child(9n + 3) { width: 38%; margin-left: 18%; }
+    .entry:nth-child(9n + 4) { width: 28%; margin-left: 4%; margin-top: -12px; }
+    .entry:nth-child(9n + 5) { width: 48%; margin-left: 36%; }
+    .entry:nth-child(9n + 6) { width: 30%; margin-left: 2%; }
+    .entry:nth-child(9n + 7) { width: 36%; margin-left: 12%; margin-top: 26px; }
+    .entry:nth-child(9n + 8) { width: 40%; margin-left: 6%; }
+    .entry:nth-child(9n + 9) { width: 32%; margin-left: 24%; margin-top: 14px; }
 
-    /* Light editorial rhythm without heavy boxes */
-    .entry:nth-child(5n + 4) { padding-left: 12px; }
-    .entry:hover .e-title { color: var(--terra); }
+    .entry:hover .e-title {
+      color: var(--terra);
+    }
 
     .entry.is-hidden { display: none; }
 
@@ -225,42 +256,40 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 4px;
-      font-size: clamp(8.5px, 1.02vh, 10.5px);
+      gap: 8px;
+      font-size: 12px;
       font-weight: 600;
-      flex-shrink: 0;
     }
 
     .e-year {
-      color: var(--ink-muted);
+      color: var(--terra);
       font-variant-numeric: tabular-nums;
+      font-weight: 700;
     }
 
     .e-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      color: var(--ink);
+      gap: 5px;
+      color: var(--ink-muted);
     }
 
     .e-badge::before {
       content: '';
-      width: 4.5px;
-      height: 4.5px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--ink);
     }
 
     .e-badge[data-cat="영화"]::before,
     .e-badge[data-cat="상영이력"]::before { background: var(--terra); }
-    .entry:nth-child(7n + 4) .e-badge::before,
-    .entry:nth-child(11n + 2) .e-badge::before { background: var(--cream); }
 
     .e-work-tag {
-      padding: 0 6px;
+      padding: 1px 8px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 11px;
       color: var(--ink-muted);
       font-weight: 500;
     }
@@ -269,9 +298,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 1px 6px;
+      padding: 1px 8px;
       border-radius: 999px;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       background: var(--terra);
       color: var(--cream);
@@ -279,80 +308,84 @@
 
     .e-live::before {
       content: '';
-      width: 4px;
-      height: 4px;
+      width: 4.5px;
+      height: 4.5px;
       border-radius: 50%;
       background: var(--cream);
     }
 
     .e-title {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
+      font-size: clamp(19px, 2vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
       color: var(--ink);
       word-break: keep-all;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      transition: color 0.16s ease;
+    }
+
+    /* Scale contrast across items */
+    .entry:nth-child(9n + 1) .e-title,
+    .entry:nth-child(9n + 5) .e-title {
+      font-size: clamp(22px, 2.5vw, 31px);
+      font-weight: 800;
+    }
+
+    .entry:nth-child(9n + 4) .e-title,
+    .entry:nth-child(9n + 6) .e-title {
+      font-size: clamp(16px, 1.5vw, 19px);
+      font-weight: 600;
     }
 
     .e-role {
-      font-size: clamp(9.5px, 1.1vh, 12px);
+      font-size: 13.5px;
       color: var(--ink-muted);
-      line-height: 1.25;
       word-break: keep-all;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
-    /* Compact Bottom Strip */
-    .bottom-strip {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.7vh;
+    .footer-strip {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 40px 44px;
       border-top: 1px solid var(--line);
-      font-size: clamp(9px, 1.08vh, 11.5px);
-      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      flex-shrink: 0;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      position: relative;
+      z-index: 1;
     }
 
-    .bottom-strip strong { color: var(--ink); }
+    .footer-strip strong { color: var(--ink); }
 
-    /* Shorter screens: 6 columns / 7 rows keeps the same one-screen density */
-    @media (max-height: 780px) and (min-width: 1101px) {
-      .typo-cloud {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
-    @media (max-width: 1100px) {
-      .archive-page { height: auto; min-height: 100svh; overflow: visible; }
-      .typo-cloud { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; grid-auto-rows: auto; gap: 16px 16px; }
-      .entry { padding: 8px 6px; }
-      .e-title { font-size: 14px; }
-      .e-role { font-size: 11.5px; }
-    }
-
-    @media (max-width: 720px) {
-      .archive-page { padding: 16px 18px 24px; }
-      .typo-cloud { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 460px) {
-      .typo-cloud { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .top-nav { padding: 14px 20px; }
+      .archive-wrap { padding: 40px 20px 96px; }
+      .typo-stream { gap: 36px 20px; }
+      .entry:nth-child(n) { width: 100%; margin-left: 0; margin-top: 0; }
+      .entry:nth-child(2n) { width: 86%; margin-left: 14%; }
+      .footer-strip { padding: 24px 20px 36px; }
     }
   </style>
 </head>
 <body>
+
+  <div class="motif-layer" aria-hidden="true">
+    <svg class="motif motif-1" viewBox="0 0 200 140" fill="currentColor">
+      <path d="M22,74 C10,48 34,20 66,28 C92,35 98,64 128,58 C156,52 178,24 188,52 C198,82 170,118 124,118 C78,118 34,102 22,74 Z"/>
+    </svg>
+    <svg class="motif motif-2" viewBox="0 0 200 150" fill="currentColor">
+      <path d="M35,112 C12,86 24,42 58,28 C94,14 114,48 144,44 C174,40 192,72 176,104 C160,134 62,140 35,112 Z"/>
+    </svg>
+    <svg class="motif motif-3" viewBox="0 0 180 140" fill="currentColor">
+      <path d="M40,98 C18,68 42,18 92,20 C142,22 164,68 146,104 C128,136 62,128 40,98 Z"/>
+    </svg>
+    <span class="motif-star" style="top:20vh; left:12vw; font-size:28px;">✻</span>
+    <span class="motif-star" style="top:64vh; right:10vw; font-size:22px;">✻</span>
+  </div>
 
   <!-- First Page: Logo Only -->
   <section class="cover" aria-label="duru works">
@@ -361,16 +394,9 @@
     <a href="#archive" class="cover-down">Index ↓</a>
   </section>
 
-  <!-- One-Screen Archive Page (Red & Black only) -->
-  <main id="archive" class="archive-page">
-    <svg class="motif-bg" style="top:14%; right:3%; width:180px; color:var(--terra); opacity:0.09;" viewBox="0 0 200 140" fill="currentColor" aria-hidden="true">
-      <path d="M22,74 C10,48 34,20 66,28 C92,35 98,64 128,58 C156,52 178,24 188,52 C198,82 170,118 124,118 C78,118 34,102 22,74 Z"/>
-    </svg>
-    <svg class="motif-bg" style="bottom:10%; left:2%; width:150px; color:var(--ink); opacity:0.06;" viewBox="0 0 200 150" fill="currentColor" aria-hidden="true">
-      <path d="M35,112 C12,86 24,42 58,28 C94,14 114,48 144,44 C174,40 192,72 176,104 C160,134 62,140 35,112 Z"/>
-    </svg>
-
-    <header class="top-nav">
+  <!-- Sticky Horizontal Nav -->
+  <header class="top-nav" id="archive">
+    <div class="top-nav-inner">
       <div class="nav-left">
         <a href="#"><img src="assets/logo.png" alt="duru works" /></a>
         <span class="nav-asterisk">*</span>
@@ -383,9 +409,17 @@
         <button class="tab-btn" data-filter="교육">교육 <span class="cnt">1</span></button>
         <button class="tab-btn" data-filter="상영이력">상영·전시·선정이력 <span class="cnt">15</span></button>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <div class="typo-cloud" id="streamList">
+  <!-- Freeform Chronological Scroll Stream -->
+  <main class="archive-wrap">
+    <div class="stream-meta">
+      <h1 class="active-heading" id="activeLabel">전체 (최신순)</h1>
+      <span class="active-count" id="visibleCount">41 Records</span>
+    </div>
+
+    <div class="typo-stream" id="streamList">
           <!-- 2026 -->
           <article class="entry" data-cat="문화예술기획">
             <div class="entry-top">
@@ -857,25 +891,18 @@
           </article>
 
         </div>
-
-    <footer class="bottom-strip">
-      <span><strong id="activeLabel">전체 (최신순)</strong> · <span id="visibleCount">41 Records</span></span>
-      <span>황유정 Creative Director · <a href="mailto:hwangnawh1@gmail.com">hwangnawh1@gmail.com</a> · +82 10 6629 9592</span>
-    </footer>
   </main>
+
+  <footer class="footer-strip">
+    <span><strong>duru works</strong> · 황유정 Creative Director</span>
+    <span><a href="mailto:hwangnawh1@gmail.com">hwangnawh1@gmail.com</a> · +82 10 6629 9592</span>
+  </footer>
 
   <script>
     const tabs = document.querySelectorAll('.tab-btn');
     const entries = Array.from(document.querySelectorAll('#streamList .entry'));
     const activeLabel = document.getElementById('activeLabel');
     const visibleCount = document.getElementById('visibleCount');
-    const cloud = document.getElementById('streamList');
-
-    function syncRows() {
-      const cols = getComputedStyle(cloud).gridTemplateColumns.split(' ').filter(Boolean).length;
-      const shown = entries.filter(el => !el.classList.contains('is-hidden')).length;
-      cloud.style.setProperty('--rows', Math.max(1, Math.ceil(shown / Math.max(cols, 1))));
-    }
 
     const labelMap = {
       all: '전체 (최신순)',
@@ -913,17 +940,14 @@
           }
         });
 
-        syncRows();
-        cloud.classList.toggle('is-filtered', target !== 'all');
-
         entries.forEach(el => {
           if (el.classList.contains('is-hidden')) return;
           if (newlyShown.includes(el)) {
             el.style.transition = 'none';
             el.style.opacity = '0';
-            el.style.transform = 'translateY(10px)';
+            el.style.transform = 'translateY(14px)';
             requestAnimationFrame(() => {
-              el.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+              el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
               el.style.opacity = '1';
               el.style.transform = 'none';
             });
@@ -936,7 +960,7 @@
               el.style.transition = 'none';
               el.style.transform = `translate(${dx}px, ${dy}px)`;
               requestAnimationFrame(() => {
-                el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+                el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
                 el.style.transform = 'none';
               });
             }
@@ -948,8 +972,15 @@
       });
     });
 
-    syncRows();
-    window.addEventListener('resize', syncRows);
+    const m1 = document.querySelector('.motif-1');
+    const m2 = document.querySelector('.motif-2');
+    const m3 = document.querySelector('.motif-3');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (m1) m1.style.transform = `translateY(${y * 0.05}px) rotate(${-10 + y * 0.01}deg)`;
+      if (m2) m2.style.transform = `translateY(${-y * 0.04}px) rotate(${15 - y * 0.008}deg)`;
+      if (m3) m3.style.transform = `translateY(${y * 0.03}px) rotate(${8 + y * 0.01}deg)`;
+    }, { passive: true });
   </script>
 </body>
 </html>
