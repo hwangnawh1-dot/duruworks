@@ -10,13 +10,9 @@
     :root {
       --cream: #F4EADF;
       --ink: #262119;
-      --ink-muted: #6E6458;
+      --ink-muted: #766B5E;
       --terra: #C43E29;
-      --green: #2E6245;
-      --mustard: #E4B83A;
-      --sky: #74B3CE;
-      --peach: #EFA892;
-      --max-w: 1360px;
+      --line: rgba(38, 33, 25, 0.13);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,207 +28,199 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.35;
       overflow-x: hidden;
-      padding-right: 168px; /* space for right vertical color bars */
     }
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* Right-edge Jacques-Ouellette style vertical color stripe tabs */
-    .color-rail {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 168px;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      z-index: 60;
-    }
-
-    .rail-tab {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 20px 2px 26px;
-      color: var(--ink);
-      transition: filter 0.18s ease, transform 0.2s ease;
-      overflow: hidden;
-    }
-
-    .rail-tab:hover {
-      filter: brightness(0.95);
-    }
-
-    .rail-tab[data-filter="all"] { background: var(--mustard); }
-    .rail-tab[data-filter="영화"] { background: var(--terra); color: var(--cream); }
-    .rail-tab[data-filter="영상"] { background: var(--sky); }
-    .rail-tab[data-filter="문화예술기획"] { background: var(--peach); }
-    .rail-tab[data-filter="교육"] { background: var(--green); color: var(--cream); }
-    .rail-tab[data-filter="상영이력"] { background: var(--ink); color: var(--cream); }
-
-    .rail-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0;
-      margin-bottom: auto;
-      margin-top: 8px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .rail-tab.active .rail-dot {
-      opacity: 1;
-      transform: scale(1.25);
-    }
-
-    .rail-text {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    /* Cover: Logo only + generous space */
+    /* First Page: Logo Only */
     .cover {
-      min-height: 100svh;
+      height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 48px 36px;
-    }
-
-    .cover-logo {
-      width: min(340px, 64vw);
-      height: auto;
-      display: block;
+      padding: 32px 24px;
     }
 
     .cover-dot {
       position: absolute;
-      top: 24%;
-      left: 34%;
-      width: 12px;
-      height: 12px;
+      top: 26%;
+      left: 36%;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--ink);
     }
 
+    .cover-logo {
+      width: min(310px, 62vw);
+      height: auto;
+      display: block;
+    }
+
     .cover-down {
       position: absolute;
-      bottom: 34px;
-      left: 44px;
+      bottom: 28px;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
     .cover-down:hover { color: var(--terra); }
 
-    /* Freeform Canvas */
-    .canvas-wrap {
-      max-width: var(--max-w);
+    /* One-Screen Archive View */
+    .archive-page {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 36px 18px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 64px 48px 140px;
       position: relative;
     }
 
-    /* Top giant REKKI-inspired bar */
-    .top-bar {
+    /* Top Readable Horizontal Bar (Red & Black only) */
+    .top-nav {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 64px;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
       flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
     }
 
-    .giant-label {
-      font-size: clamp(36px, 5.2vw, 72px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 0.98;
-      color: var(--ink);
-    }
-
-    .top-meta {
+    .nav-left {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      font-size: 13.5px;
-      color: var(--ink-muted);
+      align-items: center;
+      gap: 14px;
     }
 
-    .top-meta strong { color: var(--ink); font-size: 15px; }
+    .nav-left img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
 
-    /* Organic duru works motif blocks mixed into the freeform layout */
-    .motif-inline {
+    .nav-asterisk {
+      color: var(--terra);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn .cnt {
+      font-size: 11px;
+      opacity: 0.65;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .tab-btn[data-filter="영화"].active,
+    .tab-btn[data-filter="상영이력"].active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: var(--cream);
+    }
+
+    /* Background Red & Black Motifs */
+    .motif-bg {
       position: absolute;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.22;
     }
 
-    /* Freeform Asymmetric Typo Cloud */
+    /* Compact Freeform Typographic Grid (All 41 fit cleanly on one screen!) */
     .typo-cloud {
       position: relative;
       z-index: 1;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
-      gap: 44px 36px;
+      align-content: flex-start;
+      gap: 14px 22px;
+      padding: 20px 0 16px;
+      flex: 1;
     }
 
     .entry {
       flex: 0 1 auto;
-      max-width: 440px;
+      width: calc(20% - 18px);
+      min-width: 190px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding: 4px 0;
+      gap: 3px;
+      padding: 6px 8px;
       will-change: transform, opacity;
+      transition: color 0.15s ease;
     }
 
-    /* Asymmetric rhythm: some big & wide, some tucked right, some highlighted as flat color blocks */
-    .entry:nth-child(6n + 1) { flex-basis: 52%; max-width: 580px; }
-    .entry:nth-child(6n + 2) { flex-basis: 38%; margin-top: 28px; }
-    .entry:nth-child(6n + 3) { flex-basis: 36%; margin-left: 6%; }
-    .entry:nth-child(6n + 4) {
-      flex-basis: 44%;
-      background: var(--green);
+    /* Subtle freeform typographic rhythm & Red/Black accent blocks */
+    .entry:nth-child(7n + 1) { width: calc(24% - 18px); }
+    .entry:nth-child(7n + 3) { margin-top: 6px; }
+    .entry:nth-child(7n + 4) {
+      background: var(--terra);
       color: var(--cream);
-      padding: 24px 26px;
+      padding: 9px 11px;
     }
-    .entry:nth-child(6n + 4) .e-year,
-    .entry:nth-child(6n + 4) .e-role,
-    .entry:nth-child(6n + 4) .e-badge { color: var(--cream); }
-    .entry:nth-child(6n + 4) .e-work-tag { border-color: rgba(244,234,223,0.4); color: var(--cream); }
-    .entry:nth-child(6n + 4) .e-title { color: var(--cream); }
+    .entry:nth-child(7n + 4) .e-year,
+    .entry:nth-child(7n + 4) .e-role,
+    .entry:nth-child(7n + 4) .e-badge { color: var(--cream); }
+    .entry:nth-child(7n + 4) .e-work-tag { border-color: rgba(244,234,223,0.45); color: var(--cream); }
+    .entry:nth-child(7n + 4) .e-title { color: var(--cream); }
 
-    .entry:nth-child(6n + 5) { flex-basis: 42%; margin-top: 14px; }
-    .entry:nth-child(6n + 6) {
-      flex-basis: 48%;
-      margin-left: 8%;
-      background: var(--mustard);
-      padding: 22px 26px;
+    .entry:nth-child(7n + 6) { margin-top: 4px; }
+    .entry:nth-child(11n + 2) {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 9px 11px;
     }
-    .entry:nth-child(6n + 6) .e-year,
-    .entry:nth-child(6n + 6) .e-role { color: #3D3113; }
+    .entry:nth-child(11n + 2) .e-year,
+    .entry:nth-child(11n + 2) .e-role,
+    .entry:nth-child(11n + 2) .e-badge { color: var(--cream); }
+    .entry:nth-child(11n + 2) .e-work-tag { border-color: rgba(244,234,223,0.45); color: var(--cream); }
+    .entry:nth-child(11n + 2) .e-title { color: var(--cream); }
 
     .entry.is-hidden { display: none; }
 
@@ -240,8 +228,8 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
+      gap: 5px;
+      font-size: 10.5px;
       font-weight: 600;
     }
 
@@ -253,147 +241,101 @@
     .e-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       color: var(--ink);
     }
 
     .e-badge::before {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 4.5px;
+      height: 4.5px;
       border-radius: 50%;
-      background: currentColor;
+      background: var(--ink);
     }
 
+    .e-badge[data-cat="영화"]::before,
+    .e-badge[data-cat="상영이력"]::before { background: var(--terra); }
+    .entry:nth-child(7n + 4) .e-badge::before,
+    .entry:nth-child(11n + 2) .e-badge::before { background: var(--cream); }
+
     .e-work-tag {
-      padding: 1px 8px;
-      border: 1px solid rgba(38, 33, 25, 0.22);
+      padding: 0 6px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       color: var(--ink-muted);
+      font-weight: 500;
     }
 
     .e-live {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
+      gap: 4px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
-      background: var(--ink);
+      background: var(--terra);
       color: var(--cream);
     }
 
     .e-live::before {
       content: '';
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      background: #62C68C;
+      background: var(--cream);
     }
 
-    .e-live.terra::before { background: #EE6C56; }
-
     .e-title {
-      font-size: clamp(20px, 2.2vw, 27px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
       color: var(--ink);
       word-break: keep-all;
     }
 
     .e-role {
-      font-size: 13.5px;
+      font-size: 11px;
       color: var(--ink-muted);
+      line-height: 1.3;
       word-break: keep-all;
     }
 
-    /* Bottom Contact */
-    .contact-strip {
-      margin-top: 100px;
-      padding-top: 36px;
-      border-top: 1.5px solid var(--ink);
+    /* Compact Bottom Strip */
+    .bottom-strip {
+      position: relative;
+      z-index: 2;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--ink-muted);
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 10px;
     }
 
-    .contact-strip img {
-      height: 36px;
-      width: auto;
-      display: block;
+    .bottom-strip strong { color: var(--ink); }
+
+    @media (max-width: 1100px) {
+      .entry, .entry:nth-child(7n + 1) { width: calc(33.33% - 16px); }
     }
 
-    .contact-info {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      font-weight: 600;
+    @media (max-width: 760px) {
+      .archive-page { padding: 16px 18px 28px; }
+      .entry, .entry:nth-child(7n + 1) { width: calc(50% - 12px); min-width: 140px; }
+      .typo-cloud { gap: 12px 12px; }
     }
 
-    @media (max-width: 960px) {
-      body { padding-right: 0; padding-bottom: 64px; }
-      .color-rail {
-        top: auto;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        height: 58px;
-        grid-template-columns: repeat(6, 1fr);
-      }
-      .rail-tab {
-        padding: 6px 4px;
-        justify-content: center;
-      }
-      .rail-dot { margin: 0 0 4px 0; width: 5px; height: 5px; }
-      .rail-text {
-        writing-mode: horizontal-tb;
-        transform: none;
-        font-size: 11px;
-        text-align: center;
-        white-space: normal;
-        line-height: 1.15;
-      }
-      .canvas-wrap { padding: 48px 22px 96px; }
-      .entry:nth-child(n) { flex-basis: 100%; margin-left: 0; margin-top: 0; max-width: 100%; }
+    @media (max-width: 480px) {
+      .entry, .entry:nth-child(7n + 1) { width: 100%; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Right Vertical Color Filter Bars (Jacques-Ouellette style) -->
-  <nav class="color-rail" aria-label="분야 필터">
-    <button class="rail-tab active" data-filter="all">
-      <span class="rail-dot"></span>
-      <span class="rail-text">전체 · 41</span>
-    </button>
-    <button class="rail-tab" data-filter="영화">
-      <span class="rail-dot"></span>
-      <span class="rail-text">영화 · 3</span>
-    </button>
-    <button class="rail-tab" data-filter="영상">
-      <span class="rail-dot"></span>
-      <span class="rail-text">영상 · 14</span>
-    </button>
-    <button class="rail-tab" data-filter="문화예술기획">
-      <span class="rail-dot"></span>
-      <span class="rail-text">문화예술기획 · 8</span>
-    </button>
-    <button class="rail-tab" data-filter="교육">
-      <span class="rail-dot"></span>
-      <span class="rail-text">교육 · 1</span>
-    </button>
-    <button class="rail-tab" data-filter="상영이력">
-      <span class="rail-dot"></span>
-      <span class="rail-text">상영·전시·선정이력 · 15</span>
-    </button>
-  </nav>
 
   <!-- First Page: Logo Only -->
   <section class="cover" aria-label="duru works">
@@ -402,22 +344,29 @@
     <a href="#archive" class="cover-down">Index ↓</a>
   </section>
 
-  <!-- Freeform Typo & Color Block Archive -->
-  <main id="archive" class="canvas-wrap">
-    <svg class="motif-inline" style="top:120px; right:40px; width:220px; color:var(--terra);" viewBox="0 0 200 140" fill="currentColor" aria-hidden="true">
+  <!-- One-Screen Archive Page (Red & Black only) -->
+  <main id="archive" class="archive-page">
+    <svg class="motif-bg" style="top:14%; right:3%; width:180px; color:var(--terra); opacity:0.09;" viewBox="0 0 200 140" fill="currentColor" aria-hidden="true">
       <path d="M22,74 C10,48 34,20 66,28 C92,35 98,64 128,58 C156,52 178,24 188,52 C198,82 170,118 124,118 C78,118 34,102 22,74 Z"/>
     </svg>
-    <svg class="motif-inline" style="top:54%; left:-30px; width:190px; color:var(--sky);" viewBox="0 0 200 150" fill="currentColor" aria-hidden="true">
+    <svg class="motif-bg" style="bottom:10%; left:2%; width:150px; color:var(--ink); opacity:0.06;" viewBox="0 0 200 150" fill="currentColor" aria-hidden="true">
       <path d="M35,112 C12,86 24,42 58,28 C94,14 114,48 144,44 C174,40 192,72 176,104 C160,134 62,140 35,112 Z"/>
     </svg>
 
-    <div class="top-bar">
-      <h1 class="giant-label" id="activeLabel">전체 (최신순)</h1>
-      <div class="top-meta">
-        <strong id="visibleCount">41 Records</strong>
-        <span>황유정 · Creative Director</span>
+    <header class="top-nav">
+      <div class="nav-left">
+        <a href="#"><img src="assets/logo.png" alt="duru works" /></a>
+        <span class="nav-asterisk">*</span>
       </div>
-    </div>
+      <nav class="tab-bar" aria-label="분야 필터">
+        <button class="tab-btn active" data-filter="all">전체 <span class="cnt">41</span></button>
+        <button class="tab-btn" data-filter="영화">영화 <span class="cnt">3</span></button>
+        <button class="tab-btn" data-filter="영상">영상 <span class="cnt">14</span></button>
+        <button class="tab-btn" data-filter="문화예술기획">문화예술기획 <span class="cnt">8</span></button>
+        <button class="tab-btn" data-filter="교육">교육 <span class="cnt">1</span></button>
+        <button class="tab-btn" data-filter="상영이력">상영·전시·선정이력 <span class="cnt">15</span></button>
+      </nav>
+    </header>
 
     <div class="typo-cloud" id="streamList">
           <!-- 2026 -->
@@ -892,17 +841,14 @@
           </article>
         </div>
 
-    <footer class="contact-strip">
-      <img src="assets/logo.png" alt="duru works" />
-      <div class="contact-info">
-        <a href="mailto:hwangnawh1@gmail.com">hwangnawh1@gmail.com</a>
-        <a href="tel:+821066299592">+82 10 6629 9592</a>
-      </div>
+    <footer class="bottom-strip">
+      <span><strong id="activeLabel">전체 (최신순)</strong> · <span id="visibleCount">41 Records</span></span>
+      <span>황유정 Creative Director · <a href="mailto:hwangnawh1@gmail.com">hwangnawh1@gmail.com</a> · +82 10 6629 9592</span>
     </footer>
   </main>
 
   <script>
-    const tabs = document.querySelectorAll('.rail-tab');
+    const tabs = document.querySelectorAll('.tab-btn');
     const entries = Array.from(document.querySelectorAll('#streamList .entry'));
     const activeLabel = document.getElementById('activeLabel');
     const visibleCount = document.getElementById('visibleCount');
@@ -921,12 +867,6 @@
         tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         const target = tab.dataset.filter;
-
-        // Scroll to archive if still on cover
-        const arch = document.getElementById('archive');
-        if (window.scrollY < arch.offsetTop - 120) {
-          arch.scrollIntoView({ behavior: 'smooth' });
-        }
 
         const firstRects = new Map();
         entries.forEach(el => {
@@ -954,9 +894,9 @@
           if (newlyShown.includes(el)) {
             el.style.transition = 'none';
             el.style.opacity = '0';
-            el.style.transform = 'translateY(16px)';
+            el.style.transform = 'translateY(10px)';
             requestAnimationFrame(() => {
-              el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+              el.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
               el.style.opacity = '1';
               el.style.transform = 'none';
             });
@@ -969,7 +909,7 @@
               el.style.transition = 'none';
               el.style.transform = `translate(${dx}px, ${dy}px)`;
               requestAnimationFrame(() => {
-                el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+                el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
                 el.style.transform = 'none';
               });
             }
